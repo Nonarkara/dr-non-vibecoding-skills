@@ -11,6 +11,8 @@ license: MIT
 
 Distilled from a study of 44 citizen-built, mostly AI-assisted flood apps (Thailand, 27 Sep – 3 Oct 2026) and from FloodDash's own corrections — FloodDash is AI-built too. The full guide, with evidence, danger, test and fix for each pattern, is [`field-guide.md`](field-guide.md).
 
+**This is Part I — truth and data. Part II is [`visual-slop.md`](visual-slop.md) — form and geometry.** The two fail differently and both are checked: Part I asks *is what the page says true?*; Part II asks *is the space real, and does the page look like every other page?* Read Part II before any visual audit.
+
 ## When to use
 
 Before shipping any interface someone will act on — civic, safety, money, health — and whenever an agent reports work as "done", "verified" or "live".
@@ -28,9 +30,12 @@ Before shipping any interface someone will act on — civic, safety, money, heal
 ## Procedure
 
 1. Run the 19-line **pre-ship checklist** at the end of [`field-guide.md`](field-guide.md); each line names the pattern it catches.
-2. For every "done" claim from an agent, demand file:line or command output, and re-run it yourself (E1).
-3. Render every status component empty, null, failed and stale before anything else (A1–A3).
-4. When studying someone else's system: read-only, GET only, describe it by type and place, and publish harm — never method — until it is fixed (E2).
+2. Run Part II's checklists in [`visual-slop.md`](visual-slop.md): the operating protocol (render → measure → grep → stress → look → report), the token-entropy thresholds, and the content-state stress battery. Cite its pattern ids — `SP-01`…`SP-20` for spatial hallucination, `ST`/`CP`/`TP`/`MO`/`AX` for style, copy, template, motion and access — in every finding.
+3. For every "done" claim from an agent, demand file:line or command output, and re-run it yourself (E1).
+4. Render every status component empty, null, failed and stale before anything else (A1–A3).
+5. When studying someone else's system: read-only, GET only, describe it by type and place, and publish harm — never method — until it is fixed (E2).
+
+**Calibration.** A false finding costs more than a missed one, because it teaches the owner to ignore the instrument. Part II's §15 says when *not* to flag: framework defaults are appropriate in an internal tool; a bento of genuinely different tiles is required, not slop; a dashboard's skeleton is a job, not a template; a long catalogue needs pagination, not deletion. If you cannot produce a selector and a measurement, a `file:line` or a screenshot region, it is a vibe — do not emit it.
 
 ## Related
 

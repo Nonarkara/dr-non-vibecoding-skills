@@ -1,5 +1,5 @@
 # Dr Non's Vibe Coding Stack — Makefile
-.PHONY: help become-builder install-skills init-project audit validate sync-counts test relay-status relay-check make-it-mine repo-map
+.PHONY: help become-builder install-skills init-project audit validate sync-counts check-mirrors test relay-status relay-check make-it-mine repo-map
 
 help:
 	@./setup.sh --help
@@ -18,6 +18,10 @@ audit:
 
 validate:
 	@python3 scripts/validate_repo.py
+	@python3 scripts/check_mirrors.py
+
+check-mirrors:
+	@python3 scripts/check_mirrors.py
 
 sync-counts:
 	@python3 scripts/sync-counts.py
