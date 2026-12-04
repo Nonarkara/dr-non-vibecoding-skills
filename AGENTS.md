@@ -23,7 +23,9 @@ Dr Non's practice, packaged as a fork-and-use system. Four shapes:
 
 The collection's size is written in prose in many files, and a bare count —
 `N skills` — always means *this* collection. `make validate` reads every live
-markdown file that states one. `make sync-counts` writes the counts it owns:
+markdown file that states one, in a diagram label or a heading as much as in a
+paragraph. A number inside quotation marks is somebody else's sentence and is
+left alone. `make sync-counts` writes the counts it owns:
 the badge, the tree map, the AGENTS contract, the deck, the ecosystem
 reference, BLUEPRINT, QUICKSTART and INFOGRAPHICS. A count in a skill file is
 yours to fix, because a number there may be somebody else's collection. Write
@@ -328,3 +330,10 @@ These are known AI design-slop patterns. Never re-create them. Check every page 
 7. **More slop to kill.** Centre-everything / symmetric card grids by default; fake depth (stacked shadows, glassmorphism, same radius everywhere); vague slogan heroes; filler copy ("Unlock the power…", "Seamless", "Revolutionize") and fake stats; too many colours (one meaningful accent); thick chrome that shrinks content; icons/badges on every line; dense same-size grey text.
 
 **Pre-ship:** screenshot at 1440 / 1024 / 390; list hits against 1–7; fix; re-screenshot; different agent/person reviews — never self-review.
+
+<!-- non-slop:start -->
+## Design quality: Non-Slop
+Before any UI, page, dashboard, deck or visual work, read `.non-slop/AGENTS.md` and follow it.
+`STYLE.md` lists this repo's deliberate choices: it wins over every generic rule, and nothing listed there is stripped.
+Check with `node .non-slop/bin/non-slop.mjs scan .` (and `render <url>` when Playwright is installed). A different agent or person reviews; never self-review.
+<!-- non-slop:end -->

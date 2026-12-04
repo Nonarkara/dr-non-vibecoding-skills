@@ -1,0 +1,77 @@
+{
+  "note": "These findings existed when the design law was adopted in this repository. They are a WORK QUEUE, not a clearance and not a naming. A naming has an owner, a reason, an anchor and an expiry; this file has none of those. Every entry stays here until it is fixed, or until STYLE.md names the choice on purpose (owner, reason, anchor, expiry). The gate does not fail on these, and it does fail on anything new. The key is the rule and the file, not the line: a line moves when the file is edited, and a queue that empties itself when the code shifts is not a queue.",
+  "created": "2026-12-04",
+  "tool": "non-slop",
+  "entries": [
+    {
+      "key": "heavy-image@assets/illustrations/backend-architecture.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/backend-architecture.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@assets/illustrations/book-to-skill-pipeline.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/book-to-skill-pipeline.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@assets/illustrations/design-lineage-rams-braun.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/design-lineage-rams-braun.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@assets/illustrations/library-of-human-wisdom-cover.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/library-of-human-wisdom-cover.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@assets/illustrations/security-stack-four-layers.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/security-stack-four-layers.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@assets/illustrations/security-threat-model.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/security-threat-model.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@assets/illustrations/slop-detect-stack-cover.jpg",
+      "rule": "heavy-image",
+      "file": "assets/illustrations/slop-detect-stack-cover.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/hero-banner.png",
+      "rule": "heavy-image",
+      "file": "docs/hero-banner.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@infographics/pages/page-20-stack-5-things.png",
+      "rule": "heavy-image",
+      "file": "infographics/pages/page-20-stack-5-things.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "placeholder-content@tools/slop-lint.mjs",
+      "rule": "placeholder-content",
+      "file": "tools/slop-lint.mjs",
+      "severity": "P1",
+      "scope": "file"
+    }
+  ]
+}
