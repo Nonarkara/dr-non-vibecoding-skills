@@ -14,3 +14,6 @@ __pycache__/
 
 # repo-map.sh output — derived, regenerate on demand, never commit
 REPO_MAP.md
+
+# non-slop render screenshots
+non-slop-shots/
