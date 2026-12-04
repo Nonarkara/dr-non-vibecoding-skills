@@ -59,6 +59,8 @@ def _blank(match: re.Match[str]) -> str:
 def unreadable_numbers(line: str) -> list[str]:
     """Numbers on the line that the gate does not read as a count claim."""
     spans = [(m.start(), m.end()) for m in validate_repo.COUNT_CLAIM_PATTERN.finditer(line)]
+    for pattern, _label in validate_repo.VERB_CLAIM_PATTERNS:
+        spans.extend((m.start(), m.end()) for m in pattern.finditer(line))
     rest = line
     for start, end in reversed(spans):
         rest = rest[:start] + " " * (end - start) + rest[end:]
@@ -122,9 +124,12 @@ def rewrite_line(line: str, relative: str, index: int, written: list[str]) -> st
 
     A count inside quotation marks is somebody else's sentence. The writer
     leaves it alone: rewriting "Their repo lists "91 skills"" into "Their repo
-    lists "184 skills"" would put a false sentence in the repository.
+    lists "184 skills"" would put a false sentence in the repository. A heading
+    and a diagram label are the repo's own words, so those are rewritten — the
+    README's front page states the collection's size in both, and a writer that
+    cannot fix them leaves the page lying.
     """
-    quoted = [(match.start(), match.end()) for match in validate_repo.QUOTED_SPAN.finditer(line)]
+    quoted = validate_repo.foreign_quotes(line)
 
     def replace(match: re.Match[str]) -> str:
         if any(start <= match.start(1) < end for start, end in quoted):
@@ -141,7 +146,24 @@ def rewrite_line(line: str, relative: str, index: int, written: list[str]) -> st
         end = match.end(1) - match.start(0)
         return match.group(0)[:start] + str(truth) + match.group(0)[end:]
 
-    return validate_repo.COUNT_CLAIM_PATTERN.sub(replace, line)
+    def replace_verb(match: re.Match[str], label: str) -> str:
+        if any(start <= match.start(1) < end for start, end in quoted):
+            return match.group(0)
+        truth = counts.get(label)
+        if truth is None:
+            return match.group(0)
+        old = match.group(1)
+        if int(old) == truth:
+            return match.group(0)
+        written.append(f"{relative}:{index} '{old} {label}' → '{truth} {label}'")
+        start = match.start(1) - match.start(0)
+        end = match.end(1) - match.start(0)
+        return match.group(0)[:start] + str(truth) + match.group(0)[end:]
+
+    updated = validate_repo.COUNT_CLAIM_PATTERN.sub(replace, line)
+    for pattern, label in validate_repo.VERB_CLAIM_PATTERNS:
+        updated = pattern.sub(lambda m, l=label: replace_verb(m, l), updated)
+    return updated
 
 
 changed: list[str] = []
@@ -161,43 +183,73 @@ for path in validate_repo.count_surfaces():
 # Every other form goes through the pattern table, so the writer cannot rewrite
 # a threshold or another collection's count that the table excludes.
 def rewrite_specials(text: str, relative: str, written: list[str]) -> str:
-    """The forms the pattern table does not name, rewritten and reported."""
+    """The forms the pattern table does not name, rewritten and reported.
+
+    Every change is reported on its own line. A line that holds two stale
+    numbers gets two reports: a writer that says it changed one number when
+    it changed two is a writer that hides its work.
+    """
     pieces: list[str] = []
     for index, line in enumerate(text.splitlines(keepends=True), start=1):
         updated = line
+
+        def badge(match: re.Match[str], label: str, count: int) -> str:
+            old = match.group(1)
+            if int(old) == count:
+                return match.group(0)
+            written.append(f"{relative}:{index} '{label}-{old}-' → '{label}-{count}-'")
+            return f"{label}-{count}-"
+
+        def alt(match: re.Match[str], label: str, count: int) -> str:
+            old = match.group(1)
+            if int(old) == count:
+                return match.group(0)
+            title = label.capitalize()
+            written.append(f"{relative}:{index} '{title}: {old}' → '{title}: {count}'")
+            return f"[![{title}: {count}]"
+
+        def plain(match: re.Match[str], old: str, new: str, form: str) -> str:
+            if old == new:
+                return match.group(0)
+            written.append(f"{relative}:{index} '{form}{old}' → '{form}{new}'")
+            return f"{form}{new}"
+
+        def refs(match: re.Match[str]) -> str:
+            old = match.group(1)
+            new = str(counts["references"])
+            if old == new:
+                return match.group(0)
+            written.append(f"{relative}:{index} '\"{old} refs\"' → '\"{new} refs\"'")
+            return f'["{new} refs"]'
+
         for label, count in counts.items():
             # The badge fragment is "skills-184-"; "designskills-91-archive" is
             # somebody else's string and must not be rewritten.
             updated = re.sub(
-                rf'(?<![\w-]){label}-(\d+)-', lambda m: f'{label}-{count}-', updated
+                rf'(?<![\w-]){label}-(\d+)-',
+                lambda m, l=label, c=count: badge(m, l, c),
+                updated,
             )
             title = label.capitalize()
             updated = re.sub(
-                rf'\[!\[{title}: (\d+)\]', lambda m: f'[![{title}: {count}]', updated
+                rf'\[!\[{title}: (\d+)\]',
+                lambda m, l=label, c=count: alt(m, l, c),
+                updated,
             )
-        updated = re.sub(r'\["(\d+) refs"\]', lambda m: f'["{counts["references"]} refs"]', updated)
+        updated = re.sub(r'\["(\d+) refs"\]', refs, updated)
         updated = re.sub(
-            r'# expect (\d+)\b', lambda m: f'# expect {counts["skills"]}', updated
-        )
-        updated = re.sub(
-            r'(wc -l` → )(\d+)', lambda m: f'{m.group(1)}{counts["skills"]}', updated
-        )
-        updated = re.sub(
-            r'load all (\d+) on every task',
-            lambda m: f'load all {counts["skills"]} on every task',
+            r'# expect (\d+)\b',
+            lambda m: plain(m, m.group(1), str(counts["skills"]), "expect "),
             updated,
         )
-        if updated != line:
-            old = re.findall(r"\d+", line)
-            new = re.findall(r"\d+", updated)
-            change = next(
-                (f"'{a}' → '{b}'" for a, b in zip(old, new) if a != b),
-                "form rewritten",
-            )
-            written.append(f"{relative}:{index} {change}")
-            pieces.append(updated)
-        else:
-            pieces.append(line)
+        # The validator reads "wc -l` → 184"; the writer has to read the same
+        # form, or the gate and the writer disagree about the same line.
+        updated = re.sub(
+            r'(wc -l[`\s)]*.*?→\s*)(\d+)',
+            lambda m: plain(m, m.group(2), str(counts["skills"]), m.group(1)),
+            updated,
+        )
+        pieces.append(updated)
     return "".join(pieces)
 
 

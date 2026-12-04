@@ -19,24 +19,33 @@ later, the headline said 169 while the tree held 184. The README's playbook
 list was missing playbook 17, and `AGENTS.md:69` told agents not to load all
 183 skills when there were 184.
 
-Thirty-four count claims on the surfaces the first gate read disagreed with
-the tree, and the first fix pass corrected all of them. Ten more were still
-wrong where the gate could not see them, and stayed wrong until an independent
-review went looking.
+Thirty-three count claims on the surfaces the first gate read disagreed with
+the tree — the gate printed 34 errors for them, because the deck's `load all
+169` was read twice and printed twice — and the first fix pass corrected every
+one of them. Twenty-five more were still wrong in ten files the gate could not
+see, and stayed wrong until an independent review went looking.
 
-Counted afterwards, on the tree as it stood before this leg: the finished gate
-finds **67** count claims that disagree with the tree, at **45** sites — 40
-claims on the surfaces the first gate read, and 27 in ten files it never
+Counted afterwards, on the tree as it stood before this leg, the finished gate
+finds **63** count claims that disagree with the tree, at **45** sites — 38
+claims on the surfaces the first gate read, and 25 in ten files it never
 opened (two references, two playbooks, ABOUT.md and five skill files) — plus
-three structural defects and the missing playbook 17.
+five structural defects and the missing playbook 17.
 
-On the tree as it stood, the first gate read 49 claims and 34 of them were
-wrong. Its commit message said 35, counting one more — the deck's elided `do
-not scan all 71` — which the gate had not read as a claim at all. After that
-pass the gate read 44 claims, and every one of them was right: 44 was the
-count on the fixed tree, 34 the number of wrongs on the broken one. An independent review
-counted 34, named the thirty-fifth, and was right to: a count that the gate
-cannot see is not a count the gate checked.
+The first draft of that receipt said 67. That was the gate's *total* error
+count — 63 wrong claims plus the structural ones — written as if it were the
+count of wrong claims. Two independent measurements and the gate's own output
+agree on 63. A receipt that quotes a total and calls it a count is a receipt
+nobody can check.
+
+On the tree as it stood, the first gate read 49 claims and printed 34 errors
+for them — 33 distinct wrong claims, the deck's `load all 169` read and
+printed twice. Its commit message said 35, counting one more — the deck's
+elided `do not scan all 71` — which the gate had not read as a claim at all.
+After that pass the gate read 44 claims, and every one of them was right: 44
+was the count on the fixed tree, 33 the number of distinct wrongs on the
+broken one. An independent review counted 34 errors, named the thirty-fifth,
+and was right to: a count that the gate cannot see is not a count the gate
+checked.
 
 The deck's own line made the gap explicit and false at the same time:
 "The counts are deliberate. The validator enforces them." They were deliberate
@@ -57,16 +66,19 @@ deck's sentence was still false; it had only moved.
 Three things were wrong, and each is a rule now:
 
 1. **A list of surfaces rots.** The gate read the files a list named, so a
-   count in a file the list forgot was invisible forever. Three skill files
-   carried stale numbers (five skill files held `30`, `100`, `165`, `167`,
-   `169` and `818`) and one reference file held four, and no list would ever have named them. The gate now reads **every
-   live file in the repo**, not a list.
+   count in a file the list forgot was invisible forever. Five skill files
+   carried stale numbers — `30`, `100`, `165`, `167`, `169` and `818` — and
+   two reference files carried six claims more, and no list would ever have
+   named them. The gate now reads **every live file in the repo**, not a list.
 2. **One shape of claim is not enough.** The repo writes the count as `184
    skills`, `184 \`SKILL.md\` files`, `17 narratives`, `14 docs`, `21 drop-ins`,
-   `16 narrative war stories`, `184 modular agent capabilities`, and `load all
-   169`. The first table matched one of those seven. The definition now names
-   the repo's own vocabulary for its four shapes and reads a number with up to
-   two adjectives in front of the shape word.
+   `17 playbooks`, `14 references` and `21 templates`; it has written it behind
+   two adjectives as `184 modular agent capabilities` and `17 narrative war
+   stories`; and it writes the verb forms `load all 184` and `scan all 184`.
+   The first table matched the plain shapes and the short variants, and missed
+   the two-adjective forms and the verb forms. The definition now names the
+   repo's own vocabulary for its four shapes and reads a number with up to two
+   adjectives in front of the shape word.
 3. **The writer and the checker disagreed about the truth.** `sync-counts.py`
    counted `skills/*/SKILL.md`; the validator counted skill *directories*. Add
    a half-written skill folder and the writer was a no-op while the checker
@@ -94,6 +106,24 @@ not read it and the writer does not rewrite it: this repo does not get to
 change what another author wrote, and a quoted collection's size rewritten
 into this repo's size is a false statement the gate would then bless.
 
+One quoted form is the repo's own words, and is read: a diagram label, an
+identifier followed by `[`, the way a mermaid node is written (`S["184
+skills"]`). The README's front page states the collection's size in one, and a
+gate that skips it lets the front page lie about the repo. The fifth
+independent review proved the hole by writing `S["999 skills"]` into the
+README and watching `make validate` print `OK` — the exact defect this leg
+exists to end, in the same file, one pair of quote marks away.
+
+The other half of that finding was the deck's own heading, which held `"load
+all 184 skills"` inside quotes: the gate read it and the writer could not
+rewrite it, so `make sync-counts` stopped converging when a skill was added
+and `CLAUDE.md`'s promise — *make sync-counts writes the new numbers and make
+validate proves them* — was false. The fix was not a wider rule. The quote
+rule stayed exactly as it was: a quoted number is somebody else's sentence.
+The repo wrote its own count where a gate could read it. A rule that reads
+other people's quotations to find this repo's own number is a rule that will
+eventually rewrite somebody else's number.
+
 A number that belongs to something else has to be written so it cannot be
 read that way, and there are exactly three ways out:
 
@@ -106,7 +136,7 @@ That is the whole escape hatch, and it is small on purpose. The first version
 of this rule tried to be cleverer: it read a number followed by *any* word
 followed by a shape word, which made `47 more skills` a claim about the
 collection, and it read a number followed by a shape word with nothing between,
-which missed `16 narrative war stories`. Both are wrong in the same direction —
+which missed `17 narrative war stories`. Both are wrong in the same direction —
 one too eager, one too shy. The rule now names what the repo actually writes.
 
 Dated records are excluded on purpose. `docs/lessons/`, `docs/relay/` and
@@ -120,9 +150,14 @@ An elided count has no shape word near it: `the 30 that already work`, `169
 things to memorise`. No pattern reads those, and the reviewer proved it by
 writing them. The fix was not a better pattern — it was to stop writing them.
 Every count in the tree now names its shape, so every count is either checked
-or deliberately another collection's. The gate's remaining blind spot is a
-number that is neither, and the only defence against that is the review this
-repo already insists on: a different agent reads the diff.
+or deliberately another collection's. A number inside quotation marks is the
+one shape the gate still skips on purpose, because it may be another author's
+sentence; the repo's own counts are written where the gate can read them.
+
+The gate's remaining blind spot is a number that is neither, and the only
+defence against that is the review this repo already insists on: a different
+agent reads the diff. Two of them found, in this leg, a gate that read the
+tree by a list, and a quote rule that hid the README's own diagram.
 
 ## The gate was proved by mutation, not by assertion
 
@@ -147,9 +182,12 @@ ecosystem reference, the mermaid graph — and the gate passes with the new
 shape. That test found two gaps the unit-level checks had missed: the mermaid
 graph shortens the names (`R["14 refs"]`), so the writer left it stale, and
 CONTRIBUTING.md quotes the count as a teaching example, so the writer could not
-fix a file it did not own. The second is the general lesson: **a gate that
-reads more files than the writer writes is a gate that fails in a way nobody
-can repair with one command.** The writer's list and the gate's list are not
+fix a file it did not own. Both are closed now — the writer reads the diagram's
+labels and the teaching example, because a writer that cannot fix the file it
+points at is a writer that sends the author somewhere else. The general lesson
+stands: **a gate that reads more files than the writer writes is a gate that
+fails in a way nobody can repair with one command.** The writer's list and the
+gate's list are not
 the same list, and they cannot be: the writer rewrites a bare count, and a bare
 count in a skill file may be somebody else's collection. So the gate reads
 every live file and the writer owns the surfaces, and the contract says so

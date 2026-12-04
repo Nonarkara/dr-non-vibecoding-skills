@@ -22,7 +22,7 @@ A router collapses 184 skills to 8. If you know the moment, you know the route. 
 
 The 8 moments are not exhaustive. They are the moments that **recur**. Anything one-shot — a typo, a one-line color change — does not need a route; it needs a `fix:` commit.
 
-## Why "load one for the decision" instead of "load all 184 skills"
+## Why "load one for the decision" instead of load all 184 skills
 
 Three reasons, in order of cost.
 

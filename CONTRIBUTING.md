@@ -68,8 +68,9 @@ gate cannot read, rather than rewriting one and leaving the other. It says
 which line it refused, and the gate fails on it: two generations of the same
 count in one sentence is a sentence nobody can trust.
 
-Every change the writer makes is printed — file, line, old number, new number.
-Read them. The writer makes a number true; it does not know what your sentence
+Every change the writer makes is printed — file, line, the old text, the new
+text. Read them. A line holding two stale numbers gets two reports; a writer
+that says it changed one number when it changed two is hiding its work. The writer makes a number true; it does not know what your sentence
 meant, so a count that was meant as a ceiling becomes the collection's size,
 and only you can tell that from the diff.
 
@@ -80,6 +81,12 @@ shape — `184 skills`, `17 playbooks`, `14 references`, `21 templates`, and the
 repo's own variants (`184 \`SKILL.md\` files`, `17 narratives`, `14 docs`,
 `21 drop-ins`). A bare claim in that shape states the size of *this* collection,
 so it must be true.
+
+A number inside quotation marks is somebody else's sentence, and the gate
+leaves it alone — you cannot change what another author wrote. The one
+exception is a diagram label (`S["184 skills"]`), which is the repo's own and
+is read and written like any other count. Write your own count where a gate
+can read it; the gate is not going to learn to read other people's quotations.
 
 A number that belongs to something else has to be written so it cannot be read
 that way:
@@ -102,6 +109,7 @@ The validator checks:
 - README and AGENTS count claims, including badge alts and QUICKSTART/BLUEPRINT expect counts;
 - every count claim in prose, in every live file — the badge, the four-shapes table, the tree, the AGENTS contract, the deck, the ecosystem reference and the skill files — against the tree;
 - list items and table rows that run into each other, in any markdown file;
+- headings glued to the text before them, and two shell commands on one line;
 - Codex and Claude plugin packaging;
 - additive installation that preserves skills from other authors and vendors;
 - OS metadata and unfinished placeholders.

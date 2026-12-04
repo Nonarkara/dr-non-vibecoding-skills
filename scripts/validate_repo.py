@@ -134,11 +134,31 @@ COUNT_CLAIM_PATTERN = re.compile(
 QUOTED_SPAN = re.compile(r"\"[^\"]*\"|“[^”]*”")
 
 # Two forms the repo uses that name the collection without naming a shape word
-# next to the number. Both are quoted in the deck; both are counts.
+# next to the number. Both are the repo's own phrases.
 VERB_CLAIM_PATTERNS = (
     (re.compile(r"load all (\d{2,})\b"), "skills"),
     (re.compile(r"scan all (\d{2,})\b"), "skills"),
 )
+
+# One form is the repo's own words, not somebody else's sentence: a diagram
+# label — an identifier followed by `[`, the way a mermaid node is written.
+# The README states the collection's size in one (`S["184 skills"]`), and a gate
+# that skips it lets the repo's own front page lie about the repo.
+NODE_LABEL = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\[$")
+
+
+def foreign_quotes(line: str) -> list[tuple[int, int]]:
+    """Quoted spans on a line that belong to somebody else.
+
+    A quoted count is another author's sentence and the repo does not get to
+    rewrite it. A diagram label is the repo's own, so it is read — and written.
+    """
+    spans: list[tuple[int, int]] = []
+    for match in QUOTED_SPAN.finditer(line):
+        if NODE_LABEL.search(line[: match.start()]):
+            continue
+        spans.append((match.start(), match.end()))
+    return spans
 
 
 def alias_label(alias: str) -> str | None:
@@ -573,11 +593,12 @@ def count_claims(text: str) -> list[tuple[int, str, int]]:
     the one place on the page the gate could not see.
 
     A count inside quotation marks is skipped: it is somebody else's sentence,
-    and this repo does not get to rewrite what another author wrote.
+    and this repo does not get to rewrite what another author wrote. A heading
+    and a diagram label are the repo's own words, so those are read.
     """
     claims: list[tuple[int, str, int]] = []
     for index, line in enumerate(text.splitlines(), start=1):
-        quoted = [(match.start(), match.end()) for match in QUOTED_SPAN.finditer(line)]
+        quoted = foreign_quotes(line)
         for match in COUNT_CLAIM_PATTERN.finditer(line):
             if any(start <= match.start(1) < end for start, end in quoted):
                 continue
@@ -587,6 +608,8 @@ def count_claims(text: str) -> list[tuple[int, str, int]]:
             claims.append((int(match.group(1).replace(",", "")), label, index))
         for pattern, label in VERB_CLAIM_PATTERNS:
             for match in pattern.finditer(line):
+                if any(start <= match.start(1) < end for start, end in quoted):
+                    continue
                 claims.append((int(match.group(1)), label, index))
     return claims
 
@@ -701,18 +724,37 @@ def validate_markdown_structure(errors: list[str]) -> int:
     can show a markdown list that is only a list inside the block.
     """
     bullet = re.compile(r"^\s*[-*]\s+.*[.!]\s*-\s+")
+    # A heading that does not start its own line is a heading the paragraph
+    # before it swallowed: the reader never sees a section break. Two hashes
+    # or more, glued to the text before them — a single `#` is a shell
+    # comment, and a heading that starts its own line is a heading.
+    merged_heading = re.compile(r"(?<=[^\s#`])#{2,6}\s+[A-Za-z]")
+    # In a shell block, a comment marker glued to the end of a command means
+    # the second command sits inside the first one's comment and never runs.
+    glued_comment = re.compile(r"(?<=[A-Za-z0-9])#\s")
     checked = 0
     for path in sorted(ROOT.rglob("*.md")):
         if ".git" in path.parts:
             continue
         checked += 1
         in_fence = False
+        fence_language = ""
         for index, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             stripped = line.strip()
             if stripped.startswith("```") or stripped.startswith("~~~"):
-                in_fence = not in_fence
+                if in_fence:
+                    in_fence = False
+                    fence_language = ""
+                else:
+                    in_fence = True
+                    fence_language = stripped.lstrip("`~").strip()
                 continue
             if in_fence:
+                if fence_language in {"bash", "sh", "shell"} and glued_comment.search(line):
+                    fail(
+                        errors,
+                        f"{path.relative_to(ROOT)}:{index}: two shell commands share one line",
+                    )
                 continue
             if bullet.match(line):
                 fail(
@@ -723,6 +765,11 @@ def validate_markdown_structure(errors: list[str]) -> int:
                 fail(
                     errors,
                     f"{path.relative_to(ROOT)}:{index}: two table rows share one line",
+                )
+            elif merged_heading.search(line):
+                fail(
+                    errors,
+                    f"{path.relative_to(ROOT)}:{index}: a heading runs into the line before it",
                 )
     return checked
 
