@@ -119,7 +119,7 @@ emit() {
           syms="$(grep -nE '^(class|def|async def) ' "$f" 2>/dev/null | head -30 || true)"
           ;;
         *.go)
-          syms="$(grep -nE '^func ' "$f" 2>/dev/null | head -30 || true)"
+          syms="$(grep -nE '^(func |type )' "$f" 2>/dev/null | head -30 || true)"
           ;;
         *.sh)
           syms="$(grep -nE '^[a-zA-Z_][a-zA-Z0-9_]*\(\)' "$f" 2>/dev/null | head -30 || true)"
