@@ -67,6 +67,12 @@ Size, measure, leading, spacing and weight are coupled. Proof them together.
 For Latin continuous prose, Bringhurst's printed 45–75-character range is a
 starting reference, not a universal limit or a CSS `ch` equivalence. `ch` measures
 the zero glyph, not the average character. Judge actual lines and return paths.
+In English prose (average word ≈ 5 letters + space), aim for **50–70 characters
+(10–13 words/line)** — rule of thumb: **10–12 good · 13–14 okay · 15+ tiring**.
+On A4 (210 mm wide) with 20–25 mm margins, a 10 pt single column runs 160–170 mm
+(≈ 90–100 chars, **15–17 words/line** — too wide); fix it with wider margins,
+two columns / double-page reading spreads, or a **105–120 mm** measure. At 12 pt,
+single-column A4 runs **12–14 words/line** (acceptable, near the upper limit).
 
 Do not automatically tighten every large heading. Inspect the letters and case.
 Avoid tracking lowercase prose without a reason; capitals may need different

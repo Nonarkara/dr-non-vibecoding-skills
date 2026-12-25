@@ -31,12 +31,15 @@ Conventional controls stay familiar; authorship comes from the content's arrange
 
 ## 2. Balanced composition
 - Every page has a deliberate grid, and its visual weight is balanced. No heavy side with an empty side, no orphan block floating alone.
+- On wide viewports and spreads, pair short prose with **double-page reading spreads** (text beside its diagram, evidence, or companion notes) or **proportional bento boxes** — the hole fits the food (≤1.6× height, ≤2× width of its content; one main dish ≥1.8× the next cell; unequal food gets a bento, equal food gets a plain list; never pad empty holes).
 - Check the page at desktop, tablet and phone widths, and squint at it: the masses should balance.
 
 ## 3. Readable line length (the A4/A5 rule)
-- Body text lines are no longer than a line on an A4 or A5 page: about 45 to 75 characters, ideally 60 to 70. In CSS, `max-width: 65ch` or so for prose.
+- Lines that sweep too wide tire the eye and drop comprehension like walking a pirate's plank. Keep English body text to **50–75 characters per line** (~**10–13 words/line**; average word ≈ 5 letters + space). Comfortable sweet spot: **50–70 characters**. In CSS, `max-width: 65ch` (or `--measure-prose: 62ch`).
+- **Rule of thumb:** **10–12 words/line = good · 13–14 = okay · 15+ = tiring.**
+- **A4 print / PDF geometry:** At **10 pt** on A4 (210 mm wide) with normal 20–25 mm margins, a single column is 160–170 mm wide (~90–100 chars, **15–17 words/line** → too wide). Fix it with wider margins, **two columns / double-page reading spreads**, or a **105–120 mm** text measure. At **12 pt** single-column A4 with normal margins, lines run **12–14 words/line** (acceptable, near the upper limit).
 - Thai and Chinese text: keep the same physical measure, which holds fewer characters (roughly 30 to 45 Chinese characters).
-- Wide screens get columns or margins, never full-width paragraphs.
+- Wide screens get columns, double-page spreads, balanced bento layouts, or purposeful margins — never full-width paragraphs and never a skinny column stranded in a void.
 
 ## 4. No AI-slop fonts
 - Banned as primary faces: Inter, Poppins, Montserrat, Roboto, Open Sans, Lato, DM Sans, Space Grotesk, Geist, Plus Jakarta Sans, Manrope, Nunito, and any system-ui default stack used as the design font.

@@ -106,6 +106,7 @@ Localhost is never a deliverable. Per change, show:
   red are signal only, and they do not share a job with the brand mark. Status is never colour alone.
 - Faces the design system named: a display face, a body face, a mono face for numbers, and a non-looped
   Thai companion (IBM Plex Sans Thai, Noto Sans Thai, Prompt, or Kanit). Hierarchy by size and weight.
+- Reading measure: cap prose at 50–75 characters (10–13 words/line; 10–12 good, 13–14 okay, 15+ tiring; ~30–45 CJK chars; 105–120 mm or two columns at 10 pt A4). Balance wide pages with double-page reading spreads or proportional bento compartments where the hole fits the food (≤1.6× height, ≤2× width; unequal food = bento, equal food = list).
 - 4px grid, 0 radius, hairline rules. No gradients except a dark-to-transparent overlay on a photograph.
   No glows, glassmorphism, emoji icons, indigo or violet "AI" palettes, three identical cards, a hero
   sentence that would fit another product if you swapped the noun, floating cards over maps, or fake-live tickers.

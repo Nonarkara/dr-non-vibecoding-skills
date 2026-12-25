@@ -27,7 +27,7 @@ The register is Institutional: light ground, print-safe, near-zero motion, gener
 
 - **Real page geometry.** Margins that survive printing and binding; nothing critical inside 15mm of an edge.
 - **It must survive greyscale.** Someone will print it on a mono office printer. If the only difference between two series is hue, it is gone. This is the same discipline as never encoding by colour alone.
-- **Measure still caps at 65–75 characters.** A full-width A4 text block is unreadable — use a column, or genuine multi-column.
+- **Measure caps at 50–75 characters (10–13 words/line).** Rule of thumb: **10–12 good · 13–14 okay · 15+ tiring**. At **10 pt** on A4 (210 mm wide, 20–25 mm margins), a full-width 160–170 mm column runs ~90–100 chars (**15–17 words/line**) — too wide. Use wider margins, **two columns / double-page reading spreads**, or a **105–120 mm** text measure. At **12 pt** single-column A4 with normal margins, lines land near **12–14 words/line** (acceptable, near the upper limit). Balance wide spreads with companion diagrams or proportional bento boxes so the page never looks sloppy.
 - **Page numbers, running heads, a date.** A document that circulates for months without a version or date becomes a liability, because someone will act on the stale one.
 - **Hyperlinks must also be readable as text.** "Click here" dies the moment it is printed. Write the destination.
 
@@ -56,7 +56,7 @@ The most-abused format, because it invites decoration:
 | Three sizes per surface | Absolute sizes — physical media need larger minimums |
 | Every edge resolves to another edge | Grid — page geometry is not a viewport |
 | Provenance on every number | Interaction — none exists; all context must be on the page |
-| Measure 65–75ch | Column structure to achieve it |
+| Measure 50–75 chars / 10–13 words | Column / double-page structure to achieve it (105–120 mm at 10 pt A4) |
 
 **The recurring mistake** is treating non-screen surfaces as a lesser output of the web design — exporting a screenshot into a deck, or a webpage to PDF. Each medium is composed for its own constraints, or it looks like what it is: a leftover.
 
@@ -70,7 +70,7 @@ The most-abused format, because it invites decoration:
 □ Does it survive a bad projector — hairlines and mid-greys still visible?
 □ Does a single slide or page still make sense alone, screenshotted?
 □ Is anything load-bearing in the bottom 8% or within 15mm of an edge?
-□ Measure still 65–75ch?
+□ Measure 50–75 chars (10–13 words/line; 105–120 mm at 10 pt A4, or two columns)?
 □ Date, version, source, method present?
 □ Is the OG/share card set, and legible at 200px?
 □ Do charts obey data-display, or did the poster format loosen them?

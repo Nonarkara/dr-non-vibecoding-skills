@@ -22,6 +22,7 @@
       --danger: #ef4444;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --measure-prose: 62ch;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -62,6 +63,7 @@
       color: var(--text-muted);
       font-size: 0.8125rem;
       margin-top: 4px;
+      max-width: var(--measure-prose);
     }
     .status-badge {
       display: inline-flex;
@@ -156,6 +158,7 @@
       margin-top: 32px;
       font-size: 0.8125rem;
       color: var(--text-muted);
+      max-width: var(--measure-prose);
     }
     .agent-box strong {
       color: var(--accent);

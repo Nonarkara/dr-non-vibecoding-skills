@@ -36,6 +36,10 @@
   --font-size-base: 0.9375rem; /* 15px: body, controls, inputs */
   --font-size-lg: 1.25rem;     /* 20px: headers, hero stats */
 
+  /* Reading measure — 50–75 chars (10–13 words/line: 10–12 good, 13–14 okay, 15+ tiring) */
+  --measure-prose: 62ch;
+  --measure-narrow: 48ch;
+
   /* Monospace for numbers and coordinates */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 

@@ -20,7 +20,7 @@ The measured examples come from the study below. "Slop" means the median slop or
 | # | Pattern (by how often it appeared) | Hard limit | Measured |
 |---|---|---|---|
 | 1 | Shadows on everything (fake depth) | **≤3 drop shadows.** Separate with space and rules, not shadows. | 68% of slop apps had ≥8 shadows and no clean app did. Median 14 vs 1, and up to 176 on one screen. |
-| 2 | Lines too long to read | **≤65ch for prose** (about 30–45 Chinese characters). Wide screens get columns or margins. | 64% of slop apps went over 40em. Median line 61em vs 26em. |
+| 2 | Lines too long to read | **50–75 chars / 10–13 words/line** (≤65ch CSS; 10–12 good, 13–14 okay, 15+ tiring; ~30–45 CJK chars). Wide screens get columns or margins. | 64% of slop apps went over 40em. Median line 61em vs 26em. |
 | 3 | Everything rounded, with no radius system | **One corner radius (or none)** for the whole product, used on fewer than half the boxes. | Slop: 5 radii, 93% of boxes rounded. Clean: 1 radius, 33% rounded. |
 | 4 | No type scale | **≤8 font sizes** from a stated scale, with a 1.5–2× step between levels. | 55% of slop apps had ≥9 sizes, one had 22. |
 | 5 | Emoji used as icons | **0.** Use a word, or one real icon set used sparingly. | 50% of slop apps vs 0% of clean. Up to 52 on one screen. |
@@ -34,6 +34,15 @@ The measured examples come from the study below. "Slop" means the median slop or
 | 13 | A hero with no data | **No hero over half the screen** unless it *is* the map or the number. | 18% of slop apps. |
 
 The earlier rules still apply: boxes fit their content, the composition balances, banned slop fonts are out (use Jost or Josefin/League Spartan, with Prompt/Kanit for Thai), there's one accent colour that means something, something on the page clearly wins, there's no filler copy, and there are no fake or placeholder numbers.
+
+## Reading measure and balanced layouts
+
+Long lines tire the eye and drop comprehension as the reader tracks left to right — like walking a pirate's plank off a cliff.
+
+- **Target measure (English prose):** **50–75 characters per line** (~**10–13 words/line**; average word ≈ 5 letters + space). Comfortable sweet spot: **50–70 characters**.
+- **Rule of thumb:** **10–12 words/line = good · 13–14 = okay · 15+ = tiring.** Keep Thai and CJK to the same physical measure (~30–45 Chinese characters).
+- **A4 print and PDF math:** At **10 pt** on A4 (210 mm wide) with normal 20–25 mm margins, a single column is 160–170 mm wide — roughly **90–100 characters (15–17 words/line)**, too wide. Fix it with wider margins, **two columns / double-page reading spreads**, or a **105–120 mm** text measure. At **12 pt** single-column A4 with normal margins, lines land near **12–14 words/line** (acceptable, near the upper limit).
+- **Prevent sloppy empty margins:** Capping line length frees horizontal space on wide screens and pages. Never leave that space dead or strand a narrow column in a void. Pair short measures with **double-page reading spreads** (prose beside diagram, evidence, or companion notes), **proportional bento boxes** (the hole fits the food: ≤1.6× height, ≤2× width, one lead compartment ≥1.8× the next cell; unequal food gets a bento, equal food gets a plain list), and balanced visual weight across desktop, tablet, and phone.
 
 ## Map-first "surgical table" rule
 

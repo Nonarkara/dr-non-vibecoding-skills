@@ -317,3 +317,11 @@ fluent-language review remain unverified.
 **Why:** Parallel agents had left overlapping rules and provisional upstream status text; one route per rule keeps the owner laws, MSH precedence and project style visible without duplicate instructions.
 **Diff:** [PR #28](https://github.com/Nonarkara/dr-non-vibecoding-skills/pull/28), [anti-slop-design](skills/anti-slop-design/SKILL.md), [applied spatial guide](ANTI-SPATIAL-HALLUCINATION.md).
 **Tags:** `hierarchy · reconciliation · agent-relay`
+
+## 2026-12-25 — Reading-measure law, 8-language README, and mirror sync
+
+**Date:** 2026-12-25
+**What:** Added the reading-measure law (50–75 chars / 10–13 words/line; 10–12 good, 13–14 okay, 15+ tiring; A4 10 pt 105–120 mm or two-column spreads vs 12 pt 12–14 words; double-page spreads and proportional bento boxes) across rules, skills, instructions, and CSS/HTML templates; synced both drifted `Non-Slop` mirrors; rebuilt `README.md` in an English-only body with narrow 2-column spreads, 4 Mermaid diagrams, and an 8-language LLM-executable principle brief table (EN, TH, ZH-Hant, JA, KO, DE, FR, AR); expanded the GitHub repository About description and topics.
+**Why:** Full-width lines drop reader comprehension like walking a pirate's plank, and newcomers or standalone LLMs needed a short, scannable, international brief that transfers the stack's operating rules without cloning the repo.
+**Diff:** `ANTI-SLOP.md`, `ANTI-SPATIAL-HALLUCINATION.md`, `CLAUDE.md`, `README.md`, `agent-instructions/MASTER.md`, `skills/anti-slop-design/`, `skills/bauhaus-human-design/SKILL.md`, `skills/beyond-the-screen/SKILL.md`, `skills/bringhurst-contextual-type/SKILL.md`, `skills/design-slop-field-guide/visual-slop.md`, `templates/design-tokens.css.template`, `templates/starter-dashboard.html.template`, `templates/component-library.html.template`.
+**Tags:** `reading-measure · bento · i18n · readme · mirrors · github-about`
